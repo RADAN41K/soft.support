@@ -1,10 +1,15 @@
 # -*- mode: python ; coding: utf-8 -*-
 import platform
+import sys
 
 import glob
+from PyInstaller.utils.hooks import collect_data_files
 
 block_cipher = None
 system = platform.system()
+
+# Explicitly collect tkinter Tcl/Tk data (fixes Win7/Python 3.8 builds)
+_tk_datas = collect_data_files('tkinter')
 
 # Linux: bundle GObject Introspection typelibs for pystray tray icon
 linux_datas = []
@@ -47,9 +52,11 @@ a = Analysis(
     datas=[
         ("assets", "assets"),
         ("VERSION", "."),
-    ] + linux_datas,
+    ] + _tk_datas + linux_datas,
     hiddenimports=[
         "customtkinter",
+        "tkinter",
+        "_tkinter",
         "PIL",
         "PIL._tkinter_finder",
         "serial",
@@ -59,13 +66,12 @@ a = Analysis(
         "pystray",
     ] + linux_hiddenimports + [
         "pip_system_certs",
-        "truststore",
         "certifi",
         "wmi",
         "pythoncom",
         "win32com",
         "win32com.client",
-    ],
+    ] + (["truststore"] if system != "Windows" or sys.version_info >= (3, 10) else []),
     hookspath=[],
     hooksconfig={},
     runtime_hooks=["hooks/gi_hook.py"] if system == "Linux" else [],

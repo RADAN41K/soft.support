@@ -124,6 +124,13 @@ python build.py
 
 Потрiбен Python 3.8 (остання версiя з пiдтримкою Windows 7): [python.org/downloads/release/python-3813](https://www.python.org/downloads/release/python-3813/)
 
+**Важливо:** пiсля встановлення Python 3.8 переконайтеся, що tkinter працює:
+```powershell
+py -3.8 -c "import tkinter; print(tkinter.TkVersion)"
+```
+
+Якщо помилка — в установнику Python треба вiдмiтити галочку **tcl/tk and IDLE**.
+
 **PowerShell / CMD:**
 ```powershell
 py -3.8 -m venv venv38
@@ -142,7 +149,7 @@ pip install pyinstaller
 python build.py
 ```
 
-Вiдмiнностi Win 7: без `truststore`, обмежено верхнi версiї залежностей (Pillow<11, watchdog<5, qrcode<8).
+Вiдмiнностi Win 7: без `truststore`, обмежено верхнi версiї залежностей (Pillow<11, watchdog<5, qrcode<8). Spec-файл автоматично виключає `truststore` при збiрцi на Python < 3.10.
 
 `py -3.8` / `py -3.14` - вбудований Windows Python Launcher, автоматично знаходить потрiбну версiю.
 
