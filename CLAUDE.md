@@ -59,9 +59,12 @@ soft.support/
 
 1. `python release.py status` - узнать последнюю и следующую версию. Предложить следующую, дождаться согласия или другого номера.
 2. `python release.py bump [версия]`, раздел `## vX.Y.Z` в CHANGELOG.md по настоящим изменениям из git, без имён и данных клиентов. Показать текст пользователю.
-3. Собрать по BUILD.md. На Mac: `python build.py` и `./build-linux.sh`. Windows 10/11 и Windows 7 собираются только на Windows.
-4. `python release.py upload <macos|linux|win10|win7> --description "..."`.
-5. Сказать, чего не хватает, и дать ссылку на черновик. Включает версию только пользователь в админке.
+3. После согласия сделать коммит с VERSION и CHANGELOG.md, пуш делает пользователь. На другом компьютере перед сборкой `git pull` и сверить номер в VERSION, иначе соберётся старая версия.
+4. Собрать по BUILD.md. На Mac: `python build.py` и `./build-linux.sh`. Windows 10/11 и Windows 7 собираются только на Windows.
+5. `python release.py upload <macos|linux|win10|win7> --description "..."`.
+6. Сказать, чего не хватает, и дать ссылку на черновик. Включает версию только пользователь в админке.
+
+Если ключа нет или ответ 401: пользователь создаёт ключ на https://limansoft.com/admin/updates?tab=keys, отмечает `LimanSoft Support` и сам выполняет показанную команду в терминале (Windows - Git Bash). Для каждого компьютера свой ключ, в чат его не присылать.
 
 Если скрипт отказал, исправить причину, а не обходить проверку. Ключ `~/.limansoft/builds-header.txt` не читать, не выводить и не копировать.
 

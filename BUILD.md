@@ -191,17 +191,20 @@ dist\
 
 ### Через скрипт (рекомендовано)
 
-Один раз на кожному комп'ютерi: створити ключ на https://limansoft.com/admin/updates?tab=keys i виконати показану там команду.
+Один раз на кожному комп'ютерi: створити ключ на https://limansoft.com/admin/updates?tab=keys, вiдмiтити `LimanSoft Support` i одразу виконати показану команду (на Windows - у Git Bash). Вдруге ключ не покажуть. Для кожного комп'ютера свiй ключ.
 
 ```bash
 python release.py status        # що є на серверi та яка версiя наступна
 python release.py bump          # записати наступну версiю у VERSION
-# додати роздiл "## vX.Y.Z" у CHANGELOG.md, зiбрати програму
+# додати роздiл "## vX.Y.Z" у CHANGELOG.md, зробити комiт i git push
+# на iнших комп'ютерах: git pull, перевiрити номер у VERSION
+# зiбрати програму
 python release.py upload macos linux --description "Що нового"   # на Mac
 python release.py upload win10 --description "Що нового"         # на Windows, пiсля Inno Setup
 python release.py upload win7 --description "Що нового"          # на Windows, збiрка Python 3.8
 ```
 
+- Без `git pull` перед збiркою Windows збере програму зi старим номером.
 - `win10` та `win7` мають однаковi iмена файлiв: зiбрали одну - одразу завантажили, потiм збирати другу.
 - Файли потрапляють у чернетку. Клiєнти отримають версiю тiльки пiсля кнопки "Активировать" в адмiнцi.
 - Повторний запуск безпечний: файл, який вже є на серверi, не дублюється.
