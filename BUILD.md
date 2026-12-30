@@ -189,6 +189,25 @@ dist\
 
 Сервер: https://limansoft.com - Система - Оновлення
 
+### Через скрипт (рекомендовано)
+
+Один раз на кожному комп'ютерi: створити ключ на https://limansoft.com/admin/updates?tab=keys i виконати показану там команду.
+
+```bash
+python release.py status        # що є на серверi та яка версiя наступна
+python release.py bump          # записати наступну версiю у VERSION
+# додати роздiл "## vX.Y.Z" у CHANGELOG.md, зiбрати програму
+python release.py upload macos linux --description "Що нового"   # на Mac
+python release.py upload win10 --description "Що нового"         # на Windows, пiсля Inno Setup
+python release.py upload win7 --description "Що нового"          # на Windows, збiрка Python 3.8
+```
+
+- `win10` та `win7` мають однаковi iмена файлiв: зiбрали одну - одразу завантажили, потiм збирати другу.
+- Файли потрапляють у чернетку. Клiєнти отримають версiю тiльки пiсля кнопки "Активировать" в адмiнцi.
+- Повторний запуск безпечний: файл, який вже є на серверi, не дублюється.
+
+### Вручну
+
 Для кожної платформи потрiбно завантажити установник (для технiкiв) та бiнарник (для автооновлення).
 
 | Платформа  | download_url (установник)                | binary_url (автооновлення)                        |
